@@ -35,18 +35,15 @@ jobs:
           opam install . --deps-only --with-test --with-doc 
           
       - name: Build documentation
-        run: |
-          opam exec -- dune build @doc
-          mkdir -p _site
-          cp -r _build/default/_doc/_html/* _site/
-          
+        run: opam exec -- doc/site.sh
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
         
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '_site'
+          path: '_build/site'
 
   deploy:
     environment:
