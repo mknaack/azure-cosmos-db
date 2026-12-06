@@ -41,12 +41,13 @@
         </div>
         <pre><code class="language-ocaml">open Cosmos_lwt.Databases
 
-module Keys : Auth_key = struct
-  let master_key = Sys.getenv "AZURE_COSMOS_KEY"
-  let endpoint = Sys.getenv "AZURE_COSMOS_ENDPOINT"
+module MyAuthKeys : Auth_key = struct
+  let master_key = "key guid found in azure portal"
+  (* found in azure portal *)
+  let endpoint = "endpoint.documents.azure.com"
 end
 
-module D = Database (Keys)
+module D = Database (MyAuthKeys)
 
 let print (db : Cosmos.Json_converter_t.database) =
   Lwt_io.printl db.id
