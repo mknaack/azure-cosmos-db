@@ -1,0 +1,84 @@
+body.landing {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+  font-family: "Fira Sans", Helvetica, Arial, sans-serif;
+}
+.landing header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 0;
+}
+.landing header .brand {
+  font-family: "Fira Mono", monospace;
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: var(--color);
+}
+.landing header nav a { margin-left: 1.5rem; }
+.landing .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 3rem 0 4rem;
+}
+.landing .hero > * { min-width: 0; }
+.landing h1 {
+  font-family: "Fira Sans", Helvetica, Arial, sans-serif;
+  font-size: 2.75rem;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  box-shadow: none;
+}
+.landing .lead { font-size: 1.2rem; line-height: 1.6; margin: 0 0 2rem; }
+.landing .actions a {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  margin: 0 0.75rem 0.75rem 0;
+  border-radius: 0.4rem;
+  border: 1px solid var(--link-color);
+  font-weight: 500;
+  text-decoration: none;
+}
+.landing .actions a.primary { background: var(--link-color); color: var(--main-background); }
+.landing pre {
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: 0.6rem;
+  background: var(--code-background);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+.landing pre code, .landing pre code.hljs { padding: 0; background: none; }
+.landing .install { margin-top: 1.5rem; }
+.landing .install pre { padding: 0.75rem 1rem; font-size: 0.75rem; }
+.landing h2 {
+  font-family: "Fira Sans", Helvetica, Arial, sans-serif;
+  font-size: 1.5rem;
+  box-shadow: none;
+  margin: 0 0 1.25rem;
+}
+.landing .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.landing .cards a {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--toc-list-border);
+  border-radius: 0.6rem;
+  color: var(--color);
+  text-decoration: none;
+}
+.landing .cards a:hover { border-color: var(--link-color); }
+.landing .cards strong { display: block; margin-bottom: 0.4rem; color: var(--link-color); }
+.landing .cards code { font-size: 0.95em; }
+.landing footer { border-top: 1px solid var(--toc-list-border); padding-top: 1.5rem; font-size: 0.9rem; }
+@media (max-width: 52rem) {
+  .landing .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 1.5rem; }
+}

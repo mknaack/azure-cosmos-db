@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <title>Azure Cosmos DB for OCaml</title>
+    <meta name="description" content="An OCaml client for the Azure Cosmos DB REST API, with Lwt and Eio backends."/>
+    <link rel="stylesheet" href="odoc.support/odoc.css"/>
+    <script src="odoc.support/highlight.pack.js"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <link rel="stylesheet" href="landing.css"/>
+  </head>
+  <body class="landing">
+    <header>
+      <a class="brand" href="./">azure-cosmos-db</a>
+      <nav>
+        <a href="azure-cosmos-db/index.html#how-to-guides">Guides</a>
+        <a href="azure-cosmos-db/index.html#reference">API</a>
+        <a href="https://github.com/mknaack/azure-cosmos-db">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Azure Cosmos DB for OCaml</h1>
+          <p class="lead">
+            An OCaml client for the
+            <a href="https://learn.microsoft.com/en-us/rest/api/cosmos-db/">Azure Cosmos DB REST API</a>:
+            databases, collections, documents, queries, transactional batches,
+            the change feed, resource tokens, Entra ID and throughput. Use it
+            from Lwt or Eio.
+          </p>
+          <div class="actions">
+            <a class="primary" href="azure-cosmos-db/index.html">Get started</a>
+            <a href="azure-cosmos-db-lwt/Cosmos_lwt/Databases/index.html">API reference</a>
+          </div>
+          <div class="install">
+            <pre><code class="language-sh">opam install azure-cosmos-db-lwt</code></pre>
+          </div>
+        </div>
+        <pre><code class="language-ocaml">open Cosmos_lwt.Databases
+
+module Keys : Auth_key = struct
+  let master_key = Sys.getenv "AZURE_COSMOS_KEY"
+  let endpoint = Sys.getenv "AZURE_COSMOS_ENDPOINT"
+end
+
+module D = Database (Keys)
+
+let print (db : Cosmos.Json_converter_t.database) =
+  Lwt_io.printl db.id
+
+let () =
+  Lwt_main.run
+    (match%lwt D.list_databases () with
+     | Ok (_, { databases; _ }) ->
+         Lwt_list.iter_s print databases
+     | Error _ -> Lwt_io.eprintl "Cosmos request failed")</code></pre>
+      </section>
+
+      <h2>Guides</h2>
+      <div class="cards">
+        <a href="azure-cosmos-db/howto_resource_tokens.html"><strong>Resource tokens</strong>Connect with a permission's token instead of the master key.</a>
+        <a href="azure-cosmos-db/howto_entra_id.html"><strong>Entra ID</strong>Authenticate with Microsoft Entra ID (AAD) bearer tokens.</a>
+        <a href="azure-cosmos-db/howto_change_feed.html"><strong>Change feed</strong>Read document changes from a collection.</a>
+        <a href="azure-cosmos-db/howto_throughput.html"><strong>Throughput</strong>Read and change manual or autoscale throughput.</a>
+      </div>
+
+      <h2>Libraries</h2>
+      <div class="cards">
+        <a href="azure-cosmos-db-lwt/Cosmos_lwt/Databases/index.html"><strong><code>azure-cosmos-db-lwt</code></strong>The client for applications using Lwt.</a>
+        <a href="azure-cosmos-db-eio/Cosmos_eio/Databases/index.html"><strong><code>azure-cosmos-db-eio</code></strong>The client for applications using Eio (OCaml 5).</a>
+        <a href="azure-cosmos-db/Cosmos/index.html"><strong><code>azure-cosmos-db</code></strong>The shared core: JSON types, request signing and errors.</a>
+      </div>
+    </main>
+
+    <footer>
+      MIT licensed.
+    </footer>
+  </body>
+</html>
